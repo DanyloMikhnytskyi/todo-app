@@ -7,7 +7,7 @@ import App from './App';
 describe('App', () => {
   test('should render input field and add button', () => {
     render(<App />);
-    const input = screen.getByRole('textbox', { name: 'Task' });
+    const input = screen.getByRole('textbox', { name: 'Add Task:' });
     const button = screen.getByRole('button', { name: 'Add' });
 
     expect(input).toBeInTheDocument();
@@ -18,7 +18,7 @@ describe('App', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const input = screen.getByRole('textbox', { name: 'Task' });
+    const input = screen.getByRole('textbox', { name: 'Add Task:' });
     const button = screen.getByRole('button', { name: 'Add' });
 
     await user.type(input, 'New Task');
@@ -33,7 +33,7 @@ describe('App', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const input = screen.getByRole('textbox', { name: 'Task' });
+    const input = screen.getByRole('textbox', { name: 'Add Task:' });
     const button = screen.getByRole('button', { name: 'Add' });
 
     await user.type(input, '   '); // Makes sense to also test with spaces
@@ -48,7 +48,7 @@ describe('App', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const input = screen.getByRole('textbox', { name: 'Task' });
+    const input = screen.getByRole('textbox', { name: 'Add Task:' });
 
     await user.type(input, 'New Task{enter}');
 
@@ -61,7 +61,7 @@ describe('App', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const input = screen.getByRole('textbox', { name: 'Task' });
+    const input = screen.getByRole('textbox', { name: 'Add Task:' });
     const button = screen.getByRole('button', { name: 'Add' });
 
     await user.type(input, 'New Task');

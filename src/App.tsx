@@ -1,21 +1,19 @@
 import React from 'react';
 import type { Task } from './types';
 import AddTask from './AddTask';
+import TaskList from './TaskList';
+import TaskListItem from './TaskListItem';
 
 function App() {
   console.log('App rendered');
 
   const [tasks, setTasks] = React.useState<Task[]>([]);
   const onAddTask = (taskName: string) => {
-    const trimmedTaskName = taskName.trim();
-    if (!trimmedTaskName) {
-      return;
-    }
     setTasks([
       ...tasks,
       {
         id: new Date().getTime(), // Not a great way to generate IDs
-        title: trimmedTaskName,
+        title: taskName,
         isCompleted: false,
       },
     ]);
@@ -26,11 +24,11 @@ function App() {
       <div>
         <AddTask onAddTask={onAddTask} />
       </div>
-      <ul>
+      <TaskList>
         {tasks.map((task) => (
-          <li key={task.id}>{task.title}</li>
+          <TaskListItem key={task.id}> {task.title}</TaskListItem>
         ))}
-      </ul>
+      </TaskList>
     </div>
   );
 }
